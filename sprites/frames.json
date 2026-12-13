@@ -1,0 +1,61 @@
+{
+  "source_sheet": "sprites/cat_sprite_sheet.png",
+  "cell_size": [
+    512,
+    256
+  ],
+  "frame_size": [
+    440,
+    240
+  ],
+  "animations": {
+    "idle": [
+      "sprites/idle/idle_0.png",
+      "sprites/idle/idle_1.png",
+      "sprites/idle/idle_2.png",
+      "sprites/idle/idle_3.png"
+    ],
+    "walk": [
+      "sprites/walk/walk_0.png",
+      "sprites/walk/walk_1.png",
+      "sprites/walk/walk_2.png",
+      "sprites/walk/walk_3.png"
+    ],
+    "run": [
+      "sprites/run/run_0.png",
+      "sprites/run/run_1.png",
+      "sprites/run/run_2.png",
+      "sprites/run/run_3.png"
+    ],
+    "sit": [
+      "sprites/sit/sit_0.png",
+      "sprites/sit/sit_1.png",
+      "sprites/sit/sit_2.png",
+      "sprites/sit/sit_3.png"
+    ],
+    "sleep": [
+      "sprites/sleep/sleep_0.png",
+      "sprites/sleep/sleep_1.png",
+      "sprites/sleep/sleep_2.png",
+      "sprites/sleep/sleep_3.png"
+    ],
+    "jump": [
+      "sprites/jump/jump_0.png",
+      "sprites/jump/jump_1.png",
+      "sprites/jump/jump_2.png",
+      "sprites/jump/jump_3.png"
+    ],
+    "play": [
+      "sprites/play/play_0.png",
+      "sprites/play/play_1.png",
+      "sprites/play/play_2.png",
+      "sprites/play/play_3.png"
+    ],
+    "stretch": [
+      "sprites/stretch/stretch_0.png",
+      "sprites/stretch/stretch_1.png",
+      "sprites/stretch/stretch_2.png",
+      "sprites/stretch/stretch_3.png"
+    ]
+  }
+}
