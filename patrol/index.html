@@ -5,17 +5,17 @@
 <title>Aniesh Kumar · Dumma’s README patrol</title>
 <style>
 * { box-sizing:border-box }
-:root { color-scheme:light dark; --paper:#fff; --ink:#1f2328; --soft:#59636e; --rule:#d1d9e0; --link:#0969da; --red:#d12f26 }
+:root { color-scheme:light dark; --paper:#fff; --ink:#1f2328; --soft:#59636e; --rule:#d1d9e0; --link:#0969da }
 @media(prefers-color-scheme:dark){
-  :root { --paper:#0d1117; --ink:#f0f6fc; --soft:#aab5c1; --rule:#30363d; --link:#79c0ff; --red:#ed5347 }
+  :root { --paper:#0d1117; --ink:#f0f6fc; --soft:#aab5c1; --rule:#30363d; --link:#79c0ff }
 }
 body { margin:0 auto; padding:0 clamp(5px,2vw,26px) 24px; max-width:1080px; background:var(--paper); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
 nav { display:flex; justify-content:space-between; align-items:center; padding:14px 6px; font-size:14px }
 nav a { color:var(--ink); font-weight:600; text-decoration:none }
 button { cursor:pointer; color:inherit; font:inherit }
 #toggle { font-size:13px; padding:6px 13px; border:1px solid var(--rule); border-radius:20px; background:transparent }
-#toggle:hover { border-color:var(--red) }
-main { --rail:clamp(38px,8vw,80px); position:relative; padding:var(--rail); border-radius:calc(var(--rail)*1.1); box-shadow:inset 0 0 0 1.5px var(--red) }
+#toggle:hover { border-color:var(--soft) }
+main { --rail:clamp(38px,5.5vw,56px); position:relative; padding:var(--rail); border-radius:6px; box-shadow:inset 0 0 0 1px var(--rule) }
 article { overflow-wrap:anywhere }
 article img { display:block; width:100%; height:auto }
 h1,h2 { padding-bottom:.28em; border-bottom:1px solid var(--rule); line-height:1.25; margin:1em 0 .6em }
@@ -26,11 +26,13 @@ ul { padding-left:1.4em }
 li+li { margin-top:.6em }
 a { color:var(--link); text-underline-offset:3px }
 a:hover { text-decoration:underline }
-#memory { text-align:center; color:var(--soft); margin:1.6em 0 }
+#runway { height:calc(var(--rail)*2.95); position:relative }
+#runway::before { content:""; position:absolute; bottom:1px; left:1%; right:1%; border-top:2px dashed rgba(148,163,184,.35) }
+#memory { text-align:center; color:var(--soft); margin:14px 0 1em }
 article > :last-child { margin-bottom:0 }
-#cat { position:absolute; left:0; top:0; padding:0; border:none; background:none; width:calc(var(--rail)*1.13); aspect-ratio:11/6; offset-anchor:50% 50%; offset-rotate:auto; visibility:hidden }
+#cat { position:absolute; left:0; top:0; padding:0; border:none; background:none; width:calc(var(--rail)*1.13); aspect-ratio:11/6; transform-origin:center; visibility:hidden }
 #cat img { position:absolute; width:100%; inset:0; image-rendering:pixelated; opacity:0 }
-#cat img:first-child { opacity:1 }
+
 #cat img.active { opacity:1 }
 #cat img.inactive { opacity:0 }
 @media(max-width:520px){body{font-size:15px}nav{font-size:13px}h1{font-size:1.75em}}
@@ -40,7 +42,7 @@ article > :last-child { margin-bottom:0 }
 <article>
 <img src="signature-banner.jpg" alt="Aniesh’s signature on folded paper threaded with red" width="1600" height="533"><h1>Aniesh Kumar</h1>
 <p><strong>Intellectually curious. Constructively skeptical.</strong></p>
-<p id="memory"><em>In loving memory of Dumma.</em> ❤️</p><p>I’m driven to understand how things work and how they can work better. As a Senior Digital Customer Success Manager at Alteryx, I help teams adopt analytics tools and use them to solve everyday problems.</p>
+<div id="runway" aria-hidden="true"></div><p id="memory"><em>In loving memory of Dumma.</em> ❤️</p><p>I’m driven to understand how things work and how they can work better. As a Senior Digital Customer Success Manager at Alteryx, I help teams adopt analytics tools and use them to solve everyday problems.</p>
 <p>Outside work, I build software independently.<br>I built and maintain <strong>ANIESH PREP</strong>, a study platform where people preparing for the <a href="https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification">Claude Certified Architect – Foundations</a> exam can practice making architectural decisions through realistic scenarios.</p>
 <p>Bengaluru, India · <a href="https://aniesh.lovable.app">Portfolio</a> · <a href="https://www.linkedin.com/in/anieshkumar/">LinkedIn</a> · <a href="https://twitter.com/AgentAniesh">X</a></p>
 <h2>ANIESH PREP</h2>
@@ -74,6 +76,10 @@ article > :last-child { margin-bottom:0 }
   <img src="../sprites/walk/walk_1.png" alt="">
   <img src="../sprites/walk/walk_2.png" alt="">
   <img src="../sprites/walk/walk_3.png" alt="">
+  <img src="../sprites/jump/jump_0.png" alt="">
+  <img src="../sprites/jump/jump_1.png" alt="">
+  <img src="../sprites/jump/jump_2.png" alt="">
+  <img src="../sprites/jump/jump_3.png" alt="">
 </button>
 </main>
 <script>
@@ -85,32 +91,95 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let paused = reduced.matches
 let lengthPx = 0, distance = 0, speed = 0, last = 0, elapsed = 0, animation
 
-function layout() {
-  const lane = parseFloat(getComputedStyle(main).paddingTop)
-  const inset = lane/2
-  const right = main.clientWidth - inset
-  const bottom = main.clientHeight - inset
-  const r = lane * .65
-  const start = document.querySelector('#memory').getBoundingClientRect().top - main.getBoundingClientRect().top
-  // The path starts beside the dedication, then goes up the right side.
-  // Tangent arcs keep the walking direction continuous through each turn.
-  const d = [
-    'M',right,start, 'V',inset+r, 'a',r,r,0,0,0,-r,-r,
-    'H',inset+r, 'a',r,r,0,0,0,-r,r,
-    'V',bottom-r, 'a',r,r,0,0,0,r,r,
-    'H',right-r, 'a',r,r,0,0,0,r,-r, 'Z'
-  ].join(' ')
-  const ratio = lengthPx ? distance / lengthPx : 0
-  lengthPx = 2*(right+bottom-2*inset-4*r) + 2*Math.PI*r
-  speed = lane*1.48
-  distance = ratio*lengthPx
-  cat.style.offsetPath = 'path("' + d + '")'
+// Every section advances by distance, including the rounded turns.
+function makeRoute(width,height,lane,baseline) {
+  const l=lane/2, right=width-l, bottom=height-l, r=lane*.65
+  const mid=baseline-lane*.31
+  const steps=[]
+  let x=right, y=mid-r, a=-90, d=0
+  function mark(len,scale=1,lift=0,jump=-1) {
+    d+=len
+    steps.push({d,x,y:y-(scale-1)*lane*.31-lift,a,scale,jump})
+  }
+  function line(tx,ty) {
+    const len=Math.hypot(tx-x,ty-y)
+    x=tx; y=ty; mark(len)
+  }
+  function turn() {
+    const start=a*Math.PI/180
+    const cx=x+Math.sin(start)*r, cy=y-Math.cos(start)*r
+    for(let i=0;i<18;i++){
+      a-=5
+      x=cx-r*Math.sin(a*Math.PI/180)
+      y=cy+r*Math.cos(a*Math.PI/180)
+      mark(Math.PI*r/36)
+    }
+  }
+  function overTop() {
+    line(right,l+r); turn()
+    line(l+r,l); turn()
+  }
+  mark(0)
+  // Right edge, top, left, bottom, then the complete right edge again.
+  overTop()
+  line(l,bottom-r); turn()
+  line(right-r,bottom); turn()
+  line(right,mid-r)
+  const lap=d
+  overTop()
+  line(l,mid-r); turn()
+  const cross=d
+  const span=width-2*(l+r)
+  for(let i=1;i<=100;i++) {
+    const u=i/100
+    x=l+r+u*span
+    const ramp=Math.min(1,u*5,(1-u)*5)
+    const scale=1+1.78*ramp*ramp*(3-2*ramp)
+    const t=(u-.38)/.24
+    const jump=t>=0&&t<1 ? Math.min(3,Math.floor(t*4)) : -1
+    const air=Math.max(0,Math.min(1,(t-.13)/.74))
+    mark(1.75*span/100,scale,4*air*(1-air)*lane*.85,jump)
+  }
+  turn()
+  // Open on the original dashed line. Rebase the angles so the loop
+  // stays continuous when the right-edge starting point is crossed.
+  const index=steps.findIndex(s=>s.d>=cross+span*.3)
+  const start=steps[index].d
+  const rebased=steps.slice(index).map(s=>({...s,d:s.d-start,a:s.a+720}))
+  for(const s of steps.slice(1,index+1)) rebased.push({...s,d:d-start+s.d})
+  return {steps:rebased,total:d,lap:d-start+lap,cross:d-start+cross,span:span*1.75}
+}
+function positionAt(route,d){
+  const steps=route.steps
+  let lo=0, hi=steps.length-1
+  while(hi-lo>1) {
+    const i=(lo+hi)>>1
+    if(steps[i].d<=d)lo=i
+    else hi=i
+  }
+  const from=steps[lo], to=steps[hi], u=(d-from.d)/(to.d-from.d)
+  const value=k=>from[k]+(to[k]-from[k])*u
+  return {x:value('x'), y:value('y'), scale:value('scale'), a:value('a'), jump:from.jump}
+}
+let route, lane, previous=-1
+function layout(){
+  lane=parseFloat(getComputedStyle(main).paddingTop)
+  const baseline=document.querySelector('#runway').getBoundingClientRect().bottom-main.getBoundingClientRect().top-2
+  const ratio=lengthPx?distance/lengthPx:0
+  route=makeRoute(main.clientWidth,main.clientHeight,lane,baseline)
+  lengthPx=route.total
+  distance=ratio*lengthPx
+  speed=lane*3.35
   paint()
 }
-function paint() {
-  cat.style.offsetDistance = (distance/lengthPx*100) + '%'
-  const frame = Math.floor(elapsed/.16)%4
-  images.forEach((img,i) => img.className = i===frame ? 'active' : 'inactive')
+function paint(){
+  const p=positionAt(route,distance)
+  cat.style.transform='translate('+p.x+'px,'+p.y+'px) translate(-50%,-50%) rotate('+p.a+'deg) scale('+p.scale+')'
+  const frame=p.jump<0?Math.floor(elapsed/.125)%4:p.jump+4
+  if(previous!==frame) {
+    images.forEach((img,i)=>img.className=i===frame?'active':'inactive')
+    previous=frame
+  }
 }
 function tick(now) {
   const dt = last ? Math.min(.05,(now-last)/1000) : 0
@@ -138,6 +207,6 @@ async function start() {
   reduced.addEventListener('change',e=>setPaused(e.matches))
   setPaused(paused)
 }
-if (CSS.supports('offset-path','path("M0 0 L1 1")')) start()
+start()
 </script>
 </html>
