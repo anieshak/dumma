@@ -1,28 +1,44 @@
-<p align="center"><img src="assets/dumma-banner.svg" alt="Dumma walking across the banner" width="100%" /></p>
-
 # Dumma the desktop cat
 
-In loving memory of Dumma. A little space at the bottom of the screen for one more walk, a playful swat, and a long nap.
+<p align="center">
+  <img src="assets/dumma-walk.svg" alt="Dumma walks across the screen, plays, stretches and curls up for a nap" width="100%" /><br>
+  <em>In loving memory of Dumma</em>❤️
+</p>
 
-**[Spend a moment with Dumma in your browser](https://anieshak.github.io/dumma-desktop-pet/)**
+Dumma was my cat. This little Windows companion keeps a spot for him on my desktop. He wanders across the screen, bats at the cursor, and curls up on the taskbar when it’s time for a nap.
 
-## Bring Dumma to Windows
+**[Play with Dumma in your browser](https://anieshak.github.io/dumma-desktop-pet/)** · **[Download Dumma for Windows](https://github.com/anieshak/dumma-desktop-pet/archive/refs/heads/main.zip)**
 
-1. Install Python 3.9 or later with pip and add Python to your PATH.
-2. Clone this repository or download and extract the ZIP from GitHubÃ¢â‚¬â„¢s **Code** menu. Keep the [sprites](sprites/) folder beside [desktop_cat.py](desktop_cat.py).
-3. Double-click [launch_cat.bat](launch_cat.bat). It installs PyQt6 if needed and starts Dumma without a console window.
+## Bring Dumma to your desktop
 
-You can also open PowerShell in the extracted folder and run
+1. Install [Python for Windows](https://www.python.org/downloads/windows/) with pip. Make sure the `python` and `pip` commands are on your PATH.
+2. Choose **Code → Download ZIP** on GitHub, then right-click the downloaded archive and choose **Extract All**.
+3. Open the extracted folder containing `desktop_cat.py` and double-click **`launch_cat.bat`**. The launcher installs PyQt6 if needed and starts Dumma.
+
+Keep the `sprites` folder beside `desktop_cat.py` so Dumma can find all 32 animation frames.
+
+## Spend time with Dumma
+
+| What you do | What Dumma does |
+| --- | --- |
+| Move the cursor nearby | Chases it when **Chase Mouse Cursor** is on |
+| Click him | Shows a little burst of pixel hearts |
+| Double-click him | Hops |
+| Drag and release | Moves to a new spot |
+
+Right-click Dumma or his system tray icon to call him over, play, stretch, or choose **Nap on Taskbar**. Turn on **Stay on Taskbar Only** to keep him near the bottom of your screen. Choose **Quit Desktop Cat** to close the app.
+
+## If Dumma doesn’t appear
+
+Open PowerShell in the folder containing `desktop_cat.py` and run these commands to see any startup errors.
 
 ```powershell
 python -m pip install -r requirements.txt
 python desktop_cat.py
 ```
 
-Dumma wanders above the taskbar and follows your cursor. Click to pet, drag to move, or double-click for a hop. Right-click Dumma or use the tray icon for controls and to quit.
+## Artwork and browser demo
 
-## Artwork and preview
+The [frame manifest](sprites/frames.json) lists eight animations from the [sprite sheet](sprites/cat_sprite_sheet.png). The README uses [Dumma’s original walk](assets/dumma-walk.svg). To rebuild the [alternate jumping banner](assets/dumma-banner.svg), install Pillow with `python -m pip install Pillow` and run `python scripts/build_svg_banner.py`.
 
-The [frame manifest](sprites/frames.json) maps eight animations to 32 frames from the [sprite sheet](sprites/cat_sprite_sheet.png). To rebuild the banner, install Pillow with `python -m pip install Pillow` and run `python scripts/build_svg_banner.py`.
-
-The [browser demo](docs/index.html) uses its own copy of the sprites. After changing the artwork, copy `sprites/` into `docs/` and run `python -m http.server 8000 --directory docs` to preview at `http://localhost:8000/`. Publish the `/docs` folder from `main` in GitHub Pages settings.
+The [browser demo](docs/index.html) uses its own copy of the sprites. Preview it with `python -m http.server 8000 --directory docs` and open `http://localhost:8000/`. GitHub Pages serves the root of `gh-pages`, so publish the tested contents of `docs/` there after making changes.
