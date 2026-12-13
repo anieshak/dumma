@@ -22,10 +22,11 @@ a { position:absolute; right:20px; top:18px }
 <canvas aria-label="Dumma in a garden at twilight"></canvas>
 <header>
 <h1>In loving memory of <strong>Dumma</strong></h1>
-<p id="hint">Move to play chase Â· Tap to pet Â· Drag to pick up</p>
-<button disabled>Loadingâ€¦</button>
+<p id="hint">Move to play chase &middot; Tap to pet &middot; Drag to pick up</p>
+<button disabled>Loading...</button>
+<button id="expand" hidden>Full screen</button>
 </header>
-<a href="https://github.com/anieshak/dumma-desktop-pet">GitHub â†—</a>
+<a href="https://github.com/anieshak/dumma-desktop-pet">GitHub &#8599;</a>
 <script>
 const canvas = document.querySelector('canvas')
 const ctx = canvas.getContext('2d')
@@ -36,6 +37,18 @@ const frames = {}
 const hearts = []
 let w, h, floor, size, x, y = 0, velocity = 0, dir = 1
 let pose = 'walk', age = 0, chase = 0, target = 0, drag = null
+const expand = document.querySelector('#expand')
+expand.hidden = !document.fullscreenEnabled
+expand.onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else await document.documentElement.requestFullscreen()
+  } catch { expand.hidden = true }
+}
+document.onfullscreenchange = () => {
+  expand.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'
+}
+let drift = 0, cooldown = 0, pointerHeight = 0
 let rest = 0, last = 0
 const clamp = (n, min, max) => Math.max(min, Math.min(n, max))
 const bound = n => clamp(n, size * .43, w - size * .43)
@@ -92,13 +105,17 @@ function act(next) {
   pose = next
   age = 0
 }
-function jump() {
+function jump(height = h*.64, landing = x + dir*w*.34) {
   if (drag || y > 0) return
   chase = 0
-  velocity = Math.sqrt(2 * 1450 * Math.min(h*.32,185))
+  const rise = Math.min(floor-size*.56, height)
+  velocity = Math.sqrt(2 * 1450 * rise)
+  drift = (bound(landing) - x) / (2 * velocity / 1450)
+  if (drift) dir = Math.sign(drift)
+  cooldown = 2.2
   act('jump')
 }
-button.onclick = jump
+button.onclick = () => jump()
 function love() {
   hearts.push({x:x + (Math.random()-.5)*size*.38, y:floor-y-size*.44, life:1})
 }
@@ -109,12 +126,13 @@ canvas.onpointerdown = e => {
   if (drag || e.button !== 0) return
   if (!hit(e)) {
     target = bound(e.clientX)
+    pointerHeight = floor - e.clientY - size*.25
     chase = 3
     return
   }
   canvas.setPointerCapture(e.pointerId)
   drag = {id:e.pointerId, dx:x-e.clientX, dy:y+e.clientY}
-  chase = velocity = 0
+  drift = chase = velocity = 0
   act('play')
   love()
 }
@@ -128,6 +146,7 @@ canvas.onpointermove = e => {
     canvas.style.cursor = hit(e) ? 'grab' : 'default'
     if (!hit(e) && e.pointerType !== 'touch') {
       target = bound(e.clientX)
+      pointerHeight = floor - e.clientY - size*.25
       chase = 2.5
     }
   }
@@ -140,11 +159,17 @@ canvas.onlostpointercapture = e => {
 function update(dt) {
   age += dt
   if (drag) return
+  cooldown = Math.max(0,cooldown-dt)
   if (pose === 'jump') {
+    x = bound(x + drift*dt)
     velocity -= 1450*dt
     y = Math.max(0, y+velocity*dt)
     if (!y) act('idle')
   } else if (chase > 0) {
+    if (!cooldown && pointerHeight > size*.6) {
+      jump(pointerHeight, target)
+      return
+    }
     chase -= dt
     const dx = target-x
     if (Math.abs(dx) > 3) {
@@ -158,12 +183,15 @@ function update(dt) {
   } else if (pose === 'walk') {
     x = bound(x+dir*dt*94)
     if (x + dir !== bound(x+dir)) dir *= -1
-    if (age > 5) {
-      act(['stretch','sit','sleep','jump'][rest++ % 4])
-      if (pose === 'jump') jump()
+    if (age > 2.25) {
+      const next = ['jump','jump','stretch','jump','sit','jump','sleep'][rest++ % 7]
+      if (next === 'jump') {
+        const landing = x < w/2 ? w*(.62+Math.random()*.26) : w*(.12+Math.random()*.26)
+        jump(h*(.32+Math.random()*.46), landing)
+      } else act(next)
     }
   } else if (pose === 'sleep') {
-    if (age > 6) act('stretch')
+    if (age > 3) act('stretch')
   } else if (age > ({play:1.2, stretch:2, sit:3, idle:1, run:0}[pose])) {
     act('walk')
   }
@@ -212,11 +240,11 @@ async function start() {
     }))
   }))
   button.disabled = false
-  button.textContent = 'Jump â†‘'
+  button.textContent = 'Jump ↑'
   requestAnimationFrame(draw)
 }
 start().catch(() => {
-  document.querySelector('#hint').textContent = 'Couldnâ€™t load Dumma. Please refresh the page.'
+  document.querySelector('#hint').textContent = 'Could not load Dumma. Please refresh the page.'
   button.hidden = true
 })
 </script>

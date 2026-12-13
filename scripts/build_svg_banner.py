@@ -6,9 +6,17 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-# Percentages of the 20-second journey. Reuse one walk group on all three legs.
-STOPS = [(0, "walk"), (20, "idle"), (30, "play"), (40, "walk"),
-         (58, "stretch"), (68, "sleep"), (82, "walk")]
+# Time in seconds, pose, left edge, direction. Each jump lasts one second.
+ROUTE = [
+    (0, "walk", 10, 1), (1, "jump", 105, 1), (2, "walk", 280, 1),
+    (3, "play", 368, 1), (4, "jump", 368, -1), (5, "walk", 210, -1),
+    (6, "idle", 115, 1), (7, "walk", 115, 1), (8, "jump", 236, 1),
+    (9, "walk", 473, 1), (10.5, "stretch", 630, -1),
+    (12, "jump", 630, -1), (13, "walk", 445, -1), (14, "sleep", 354, -1),
+    (16, "walk", 354, 1), (17, "jump", 440, -1), (18, "walk", 203, -1),
+    (20, "walk", 10, 1),
+]
+STOPS = [(t * 5, name) for t, name, _, _ in ROUTE]
 
 
 def frame(name, index):
@@ -39,22 +47,31 @@ image { image-rendering: pixelated }
 .turn { animation: face 20s steps(1,end) infinite }
 .dream text { animation: float 2s ease-out infinite }
 .dream text + text { animation-delay: -1s }
-@keyframes travel {
-  0%,100% { transform: translateX(10px) }
-  20%,40% { transform: translateX(330px) }
-  58%,82% { transform: translateX(620px) }
-}
-@keyframes face {
-  0%,100% { transform: scaleX(1) }
-  58% { transform: scaleX(-1) }
-}
 @keyframes float {
   0% { opacity: 0; transform: translate(0,0) }
   25% { opacity: 1 }
   100% { opacity: 0; transform: translate(-14px,-32px) }
 }
 """
+    travel = []
+    turns = []
+    heights = iter([85, 57, 103, 75, 98])
+    for (t, name, x, direction), following in zip(ROUTE, ROUTE[1:]):
+        turns.append(f"{5*t}%{{transform:scaleX({direction})}}")
+        travel.append(f"{5*t}%{{transform:translate({x}px,0)}}")
+        if name == "jump":
+            height = next(heights)
+            for n in range(1, 20):
+                u = n / 20
+                left = x + (following[2] - x) * u
+                # Crouch before take-off and settle after touching down.
+                phase = min(1, max(0, (u - .15) / .70))
+                lift = height * 4 * phase * (1 - phase)
+                travel.append(f"{5*(t+u):.2f}%{{transform:translate({left:.1f}px,{-lift:.1f}px)}}")
+    css += "@keyframes travel {" + "".join(travel) + "100%{transform:translate(10px,0)}}"
+    css += "@keyframes face {" + "".join(turns) + "100%{transform:scaleX(1)}}"
     for i in range(4):
+        css += f".jump .f{i} {{ animation: cell{i} 1s steps(1,end) infinite }}\n"
         css += f".f{i} {{ animation: cell{i} .6s steps(1,end) infinite }}\n"
         css += f".slow-f{i} {{ animation: cell{i} 2s steps(1,end) infinite }}\n"
         keys = "".join(f"{j*25}%{{opacity:{int(i == j)}}}" for j in range(4))
@@ -69,11 +86,11 @@ image { image-rendering: pixelated }
         images = "\n".join(frame(name, i) for i in range(4))
         groups.append(f'<g class="pose {name}">\n{images}\n</g>')
     css += "}"
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 860 136">
-<title>Dumma takes a walk, plays, stretches and naps</title>
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 860 236">
+<title>Dumma leaps across the page, plays, stretches and naps</title>
 <style>{css}</style>
-<path d="M10 128H850" stroke-dasharray="4 6" style="stroke: rgba(148, 163, 184, 0.35)"/>
-<g transform="translate(0 8)">
+<path d="M10 228H850" stroke-dasharray="4 6" style="stroke: rgba(148, 163, 184, 0.35)"/>
+<g transform="translate(0 108)">
 <g class="track">
 <g class="turn">{''.join(groups)}</g>
 <g class="dream" fill="#899bbb" font-family="monospace" font-weight="bold">
