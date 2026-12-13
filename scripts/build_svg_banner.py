@@ -6,17 +6,27 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-# Time in seconds, pose, left edge, direction. Each jump lasts one second.
+# Seconds, pose, left edge, paw level, facing, jump height.
+# One-second jumps start on whole seconds to match the four jump frames.
 ROUTE = [
-    (0, "walk", 10, 1), (1, "jump", 105, 1), (2, "walk", 280, 1),
-    (3, "play", 368, 1), (4, "jump", 368, -1), (5, "walk", 210, -1),
-    (6, "idle", 115, 1), (7, "walk", 115, 1), (8, "jump", 236, 1),
-    (9, "walk", 473, 1), (10.5, "stretch", 630, -1),
-    (12, "jump", 630, -1), (13, "walk", 445, -1), (14, "sleep", 354, -1),
-    (16, "walk", 354, 1), (17, "jump", 440, -1), (18, "walk", 203, -1),
-    (20, "walk", 10, 1),
+    (0, "walk", 342, 164, 1, 0),
+    (1, "jump", 430, 164, 1, 49),
+    (2, "walk", 574, 164, 1, 0),
+    (3, "play", 674, 164, 1, 0),
+    (4, "jump", 674, 164, -1, 39),
+    (5, "walk", 654, 230, -1, 0),
+    (8, "jump", 301, 230, -1, 64),
+    (9, "walk", 122, 230, -1, 0),
+    (10, "sleep", 10, 230, -1, 0),
+    (12, "stretch", 10, 230, 1, 0),
+    (13, "jump", 10, 230, 1, 38),
+    (14, "walk", 24, 104, 1, 0),
+    (17, "play", 342, 104, 1, 0),
+    (18, "jump", 342, 104, 1, 18),
+    (19, "idle", 342, 164, 1, 0),
+    (20, "walk", 342, 164, 1, 0),
 ]
-STOPS = [(t * 5, name) for t, name, _, _ in ROUTE]
+STOPS = [(t * 5, name) for t, name, *_ in ROUTE]
 
 
 def frame(name, index):
@@ -40,7 +50,7 @@ image { image-rendering: pixelated }
 .f1,.f2,.f3,.slow-f1,.slow-f2,.slow-f3 { opacity: 0 }
 .pose,.dream { opacity: 0 }
 .walk { opacity: 1 }
-.track { transform: translateX(10px) }
+.track { transform: translate(342px,68px) }
 .turn { transform-origin: 110px 60px }
 @media (prefers-reduced-motion: no-preference) {
 .track { animation: travel 20s linear infinite }
@@ -55,21 +65,23 @@ image { image-rendering: pixelated }
 """
     travel = []
     turns = []
-    heights = iter([85, 57, 103, 75, 98])
-    for (t, name, x, direction), following in zip(ROUTE, ROUTE[1:]):
+    for i, (t, name, x, y, direction, height) in enumerate(ROUTE):
         turns.append(f"{5*t}%{{transform:scaleX({direction})}}")
-        travel.append(f"{5*t}%{{transform:translate({x}px,0)}}")
-        if name == "jump":
-            height = next(heights)
-            for n in range(1, 20):
-                u = n / 20
-                left = x + (following[2] - x) * u
-                # Crouch before take-off and settle after touching down.
-                phase = min(1, max(0, (u - .15) / .70))
-                lift = height * 4 * phase * (1 - phase)
-                travel.append(f"{5*(t+u):.2f}%{{transform:translate({left:.1f}px,{-lift:.1f}px)}}")
-    css += "@keyframes travel {" + "".join(travel) + "100%{transform:translate(10px,0)}}"
-    css += "@keyframes face {" + "".join(turns) + "100%{transform:scaleX(1)}}"
+        travel.append(f"{5*t}%{{transform:translate({x}px,{y-96}px)}}")
+        if name != "jump":
+            continue
+        _, _, end_x, end_y, _, _ = ROUTE[i+1]
+        for n in range(1, 20):
+            u = n / 20
+            # Allow time to crouch and land. Bow outward on vertical turns.
+            phase = min(1, max(0, (u - .15) / .70))
+            arc = 4 * phase * (1 - phase)
+            bend = 0 if y == end_y else (-10 if x < 100 else 12)
+            left = x + (end_x - x) * phase + bend * arc
+            top = y - 96 + (end_y - y) * phase - height * arc
+            travel.append(f"{5*(t+u):.2f}%{{transform:translate({left:.1f}px,{top:.1f}px)}}")
+    css += "@keyframes travel {" + "".join(travel) + "}"
+    css += "@keyframes face {" + "".join(turns) + "}"
     for i in range(4):
         css += f".jump .f{i} {{ animation: cell{i} 1s steps(1,end) infinite }}\n"
         css += f".f{i} {{ animation: cell{i} .6s steps(1,end) infinite }}\n"
@@ -87,11 +99,13 @@ image { image-rendering: pixelated }
         groups.append(f'<g class="pose {name}">\n{images}\n</g>')
     css += "}"
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 860 236">
-<title>Dumma leaps across the page, plays, stretches and naps</title>
+<title>Dumma follows a winding trail, plays, stretches and naps</title>
 <style>{css}</style>
-<path d="M10 228H850" stroke-dasharray="4 6" style="stroke: rgba(148, 163, 184, 0.35)"/>
-<g transform="translate(0 108)">
+<path d="M10 164H850" stroke-dasharray="4 6" style="stroke: rgba(148, 163, 184, 0.35)"/>
+<path d="M762 164v40q0 26 -26 26H124q-26 0 -26 -26v-74q0 -26 26 -26H404q26 0 26 26v34"
+      fill="none" stroke="#94a3b8" stroke-opacity=".24" stroke-dasharray="3 7"/>
 <g class="track">
+<g transform="scale(.8)">
 <g class="turn">{''.join(groups)}</g>
 <g class="dream" fill="#899bbb" font-family="monospace" font-weight="bold">
 <text x="48" y="56" font-size="15">z</text>
