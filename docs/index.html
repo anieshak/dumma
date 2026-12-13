@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In loving memory of Dumma</title>
+<style>
+* { box-sizing:border-box }
+body { height:100vh; margin:0; overflow:hidden; background:linear-gradient(#222549,#655888 47%,#ffa888 89%); color:#fff4db; font:16px system-ui }
+canvas { position:fixed; inset:0; touch-action:none }
+header { position:absolute; top:16vh; width:100%; text-align:center; pointer-events:none }
+h1 { font:italic clamp(21px,3vw,32px) Georgia,serif; margin:0 }
+strong { display:block; font:normal clamp(70px,10vw,124px)/1.1 Georgia,serif; letter-spacing:-.055em }
+p { margin:1.4em auto; line-height:1.7; font-size:clamp(14px,1.5vw,17px); padding:0 24px }
+a,button { color:inherit; font:600 14px system-ui; text-decoration:none; border:1px solid #ffffff59; border-radius:30px; padding:10px 18px; background:#29264866; cursor:pointer; pointer-events:auto }
+a:hover,button:hover { background:#473968 }
+a { position:absolute; right:20px; top:18px }
+@media(max-height:560px) {
+  header { top:5vh } strong { font-size:46px } p { margin:5px auto }
+  a { top:auto; bottom:4px; right:4px; padding:5px 9px }
+}
+</style>
+<canvas aria-label="Dumma in a garden at twilight"></canvas>
+<header>
+<h1>In loving memory of <strong>Dumma</strong></h1>
+<p id="hint">Move to play chase · Tap to pet · Drag to pick up</p>
+<button disabled>Loading…</button>
+</header>
+<a href="https://github.com/anieshak/dumma-desktop-pet">GitHub ↗</a>
+<script>
+const canvas = document.querySelector('canvas')
+const ctx = canvas.getContext('2d')
+const button = document.querySelector('button')
+const garden = document.createElement('canvas')
+const bg = garden.getContext('2d')
+const frames = {}
+const hearts = []
+let w, h, floor, size, x, y = 0, velocity = 0, dir = 1
+let pose = 'walk', age = 0, chase = 0, target = 0, drag = null
+let rest = 0, last = 0
+const clamp = (n, min, max) => Math.max(min, Math.min(n, max))
+const bound = n => clamp(n, size * .43, w - size * .43)
+
+function resize() {
+  w = canvas.width = garden.width = innerWidth
+  h = canvas.height = garden.height = innerHeight
+  ctx.imageSmoothingEnabled = false
+  size = Math.min(286, w * .49, h * .49)
+  floor = h - Math.round(h * .08)
+  x = bound(x ?? w * .26)
+  target = bound(target)
+  y = Math.min(y, floor - size * .55)
+  // Cache a stepped skyline and a foreground of wildflowers.
+  let seed = 17
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647
+  for (let i = 0; i < w / 7; i++) {
+    const sx = Math.floor(random()*w), sy = Math.floor(random()*h*.68)
+    bg.fillStyle = i%7 ? '#ffefcd80' : '#fff4da'
+    bg.fillRect(sx,sy,2,2)
+    if (!(i%7)) {
+      bg.fillRect(sx-3,sy,8,2)
+      bg.fillRect(sx,sy-3,2,8)
+    }
+  }
+  for (const [layer, color] of ['#916481','#624e78','#39385a'].entries()) {
+    bg.fillStyle = color
+    for (let i = 0; i < w; i += 6) {
+      const ridge = h*(.69 + layer*.078 + .035*Math.sin(i/112+layer*4) + .013*Math.cos(i/39))
+      bg.fillRect(i, Math.round(ridge/5)*5, 6, h)
+    }
+  }
+  bg.fillStyle = '#242740'
+  bg.fillRect(0,floor,w,h)
+  for (let i = 0; i < w; i += 3) {
+    const tip = floor - Math.floor(random()*6)*3
+    bg.fillRect(i,tip,3,floor-tip)
+    if (random() < .065) {
+      bg.fillStyle = random() < .5 ? '#ffa999' : '#ffdd96'
+      bg.fillRect(i-3,tip-6,9,3)
+      bg.fillRect(i,tip-9,3,9)
+      bg.fillStyle = '#242740'
+    }
+    bg.fillStyle = '#434064'
+    bg.fillRect(i,floor+Math.floor(random()*(h-floor)),6,2)
+    bg.fillStyle = '#242740'
+  }
+}
+resize()
+addEventListener('resize', resize)
+
+function act(next) {
+  pose = next
+  age = 0
+}
+function jump() {
+  if (drag || y > 0) return
+  chase = 0
+  velocity = Math.sqrt(2 * 1450 * Math.min(h*.32,185))
+  act('jump')
+}
+button.onclick = jump
+function love() {
+  hearts.push({x:x + (Math.random()-.5)*size*.38, y:floor-y-size*.44, life:1})
+}
+function hit(e) {
+  return Math.abs(e.clientX-x) < size*.43 && Math.abs(e.clientY-floor+y+size*.26) < size*.26
+}
+canvas.onpointerdown = e => {
+  if (drag || e.button !== 0) return
+  if (!hit(e)) {
+    target = bound(e.clientX)
+    chase = 3
+    return
+  }
+  canvas.setPointerCapture(e.pointerId)
+  drag = {id:e.pointerId, dx:x-e.clientX, dy:y+e.clientY}
+  chase = velocity = 0
+  act('play')
+  love()
+}
+canvas.onpointermove = e => {
+  if (drag) {
+    if (e.pointerId !== drag.id) return
+    x = bound(e.clientX + drag.dx)
+    y = clamp(drag.dy-e.clientY, 0, floor-size*.55)
+    if (age > .15) { love(); age = 0 }
+  } else {
+    canvas.style.cursor = hit(e) ? 'grab' : 'default'
+    if (!hit(e) && e.pointerType !== 'touch') {
+      target = bound(e.clientX)
+      chase = 2.5
+    }
+  }
+}
+canvas.onlostpointercapture = e => {
+  if (drag?.id !== e.pointerId) return
+  drag = null
+  act(y ? 'jump' : 'play')
+}
+function update(dt) {
+  age += dt
+  if (drag) return
+  if (pose === 'jump') {
+    velocity -= 1450*dt
+    y = Math.max(0, y+velocity*dt)
+    if (!y) act('idle')
+  } else if (chase > 0) {
+    chase -= dt
+    const dx = target-x
+    if (Math.abs(dx) > 3) {
+      dir = Math.sign(dx)
+      if (pose !== 'run') act('run')
+      x += dir*Math.min(Math.abs(dx), dt*410)
+    } else {
+      chase = 0
+      act('play')
+    }
+  } else if (pose === 'walk') {
+    x = bound(x+dir*dt*94)
+    if (x + dir !== bound(x+dir)) dir *= -1
+    if (age > 5) {
+      act(['stretch','sit','sleep','jump'][rest++ % 4])
+      if (pose === 'jump') jump()
+    }
+  } else if (pose === 'sleep') {
+    if (age > 6) act('stretch')
+  } else if (age > ({play:1.2, stretch:2, sit:3, idle:1, run:0}[pose])) {
+    act('walk')
+  }
+}
+function draw(now) {
+  const dt = Math.min(.05,(now-last)/1000)
+  last = now
+  update(dt)
+  ctx.clearRect(0,0,w,h)
+  ctx.drawImage(garden,0,0)
+  ctx.save()
+  ctx.translate(Math.round(x),Math.round(floor-y))
+  ctx.scale(dir,1)
+  const fps = {sleep:1.5, stretch:2, walk:7, run:11, play:6}[pose] || 4
+  const index = pose === 'jump' ? (velocity > 0 ? 1 : 2) : Math.floor(age*fps)%4
+  ctx.drawImage(frames[pose][index],-size/2,-size*6/11,size,size*6/11)
+  ctx.restore()
+  if (pose === 'sleep') {
+    ctx.font = 'bold 22px monospace'
+    ctx.fillStyle = '#fff4db'
+    ctx.fillText('z Z',x+dir*size*.25-15,floor-size*.43-6*Math.sin(age*3))
+  }
+  ctx.fillStyle = '#ff7995'
+  for (let i = hearts.length-1; i >= 0; i--) {
+    const heart = hearts[i]
+    heart.life -= dt
+    if (heart.life <= 0) { hearts.splice(i,1); continue }
+    heart.y -= dt*85
+    ctx.globalAlpha = Math.min(1,heart.life*3)
+    ;[54,127,127,62,28,8].forEach((row,r) => {
+      for (let c=0; c<7; c++) if (row & (1<<c)) ctx.fillRect(heart.x+c*3,heart.y+r*3,3,3)
+    })
+  }
+  ctx.globalAlpha = 1
+  requestAnimationFrame(draw)
+}
+async function start() {
+  const response = await fetch('sprites/frames.json')
+  const {animations} = await response.json()
+  await Promise.all(Object.entries(animations).map(async ([name,paths]) => {
+    frames[name] = await Promise.all(paths.map(async path => {
+      const image = new Image()
+      image.src = path
+      await image.decode()
+      return image
+    }))
+  }))
+  button.disabled = false
+  button.textContent = 'Jump ↑'
+  requestAnimationFrame(draw)
+}
+start().catch(() => {
+  document.querySelector('#hint').textContent = 'Couldn’t load Dumma. Please refresh the page.'
+  button.hidden = true
+})
+</script>
+</html>
