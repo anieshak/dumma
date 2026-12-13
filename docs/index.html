@@ -22,10 +22,10 @@ a { position:absolute; right:20px; top:18px }
 <canvas aria-label="Dumma in a garden at twilight"></canvas>
 <header>
 <h1>In loving memory of <strong>Dumma</strong></h1>
-<p id="hint">Move to play chase · Tap to pet · Drag to pick up</p>
-<button disabled>Loading…</button>
+<p id="hint">Move to play chase Â· Tap to pet Â· Drag to pick up</p>
+<button disabled>Loadingâ€¦</button>
 </header>
-<a href="https://github.com/anieshak/dumma-desktop-pet">GitHub ↗</a>
+<a href="https://github.com/anieshak/dumma-desktop-pet">GitHub â†—</a>
 <script>
 const canvas = document.querySelector('canvas')
 const ctx = canvas.getContext('2d')
@@ -54,6 +54,7 @@ function resize() {
   const random = () => (seed = seed * 16807 % 2147483647) / 2147483647
   for (let i = 0; i < w / 7; i++) {
     const sx = Math.floor(random()*w), sy = Math.floor(random()*h*.68)
+    if (Math.abs(sx-w/2) < Math.min(w*.48, 220) && sy > h*.14 && sy < h*.55) continue
     bg.fillStyle = i%7 ? '#ffefcd80' : '#fff4da'
     bg.fillRect(sx,sy,2,2)
     if (!(i%7)) {
@@ -211,11 +212,11 @@ async function start() {
     }))
   }))
   button.disabled = false
-  button.textContent = 'Jump ↑'
+  button.textContent = 'Jump â†‘'
   requestAnimationFrame(draw)
 }
 start().catch(() => {
-  document.querySelector('#hint').textContent = 'Couldn’t load Dumma. Please refresh the page.'
+  document.querySelector('#hint').textContent = 'Couldnâ€™t load Dumma. Please refresh the page.'
   button.hidden = true
 })
 </script>

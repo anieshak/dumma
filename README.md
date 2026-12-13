@@ -9,7 +9,7 @@ In loving memory of Dumma. A little space at the bottom of the screen for one mo
 ## Bring Dumma to Windows
 
 1. Install Python 3.9 or later with pip and add Python to your PATH.
-2. Clone this repository or download and extract the ZIP from GitHub’s **Code** menu. Keep the [sprites](sprites/) folder beside [desktop_cat.py](desktop_cat.py).
+2. Clone this repository or download and extract the ZIP from GitHubâ€™s **Code** menu. Keep the [sprites](sprites/) folder beside [desktop_cat.py](desktop_cat.py).
 3. Double-click [launch_cat.bat](launch_cat.bat). It installs PyQt6 if needed and starts Dumma without a console window.
 
 You can also open PowerShell in the extracted folder and run
