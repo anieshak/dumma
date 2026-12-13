@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="assets/dumma-walk.svg" alt="Dumma walks across the screen, plays, stretches and curls up for a nap" width="100%" /><br>
-  <em>In loving memory of Dumma</em>❤️
+  <em>In loving♥️ memory of my Dumma 😻</em>
 </p>
 
 Dumma was my cat. This little Windows companion keeps a spot for him on my desktop. He wanders across the screen, bats at the cursor, and curls up on the taskbar when it’s time for a nap.
