@@ -24,7 +24,7 @@ This little desktop pet is how I keep a spot for him. Now he gets to wander acro
   <img src="assets/dumma/dumma-peeking.jpg" width="280" alt="Dumma peeking up from the steps" />
 </p>
 
-**[See the full Dumma photo gallery](DUMMA-PHOTOS.md)**
+**[See the full Dumma photo gallery](https://anieshak.github.io/dumma-desktop-pet/photos.html)**
 
 ## Bring Dumma to your desktop
 
