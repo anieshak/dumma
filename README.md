@@ -1,9 +1,8 @@
 # Dumma 🐾
 
-*A little companion. A forever memory.*
-
 <p align="center">
-  <img src="assets/dumma-walk.svg" alt="Dumma walks across the screen, plays, stretches and curls up for a nap" width="100%" />
+  <img src="assets/dumma-walk.svg" alt="Dumma walks across the screen, plays, stretches and curls up for a nap" width="100%" /><br>
+  <em>In loving♥️ memory of my Dumma</em>
 </p>
 
 Dumma was my cat. I adapted this little pixel companion so he’d still have a spot beside me. He wanders across the screen, bats at the cursor, and curls up on the taskbar when it’s time for a nap.
