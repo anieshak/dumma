@@ -1,36 +1,92 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A little twilight garden for Dumma, a much-loved cat. Play with his pixel companion, read his story, and see his photos.">
 <title>In loving memory of Dumma</title>
 <style>
-* { box-sizing:border-box }
-body { height:100vh; margin:0; overflow:hidden; background:linear-gradient(#222549,#655888 47%,#ffa888 89%); color:#fff4db; font:16px system-ui }
-canvas { position:fixed; inset:0; touch-action:none }
-header { position:absolute; top:16vh; width:100%; text-align:center; pointer-events:none }
-h1 { font:italic clamp(21px,3vw,32px) Georgia,serif; margin:0 }
-strong { display:block; font:normal clamp(70px,10vw,124px)/1.1 Georgia,serif; letter-spacing:-.055em }
-p { margin:1.4em auto; line-height:1.7; font-size:clamp(14px,1.5vw,17px); padding:0 24px }
-a,button { color:inherit; font:600 14px system-ui; text-decoration:none; border:1px solid #ffffff59; border-radius:30px; padding:10px 18px; background:#29264866; cursor:pointer; pointer-events:auto }
-a:hover,button:hover { background:#473968 }
-a { position:absolute; right:20px; top:18px }
-@media(max-height:560px) {
-  header { top:5vh } strong { font-size:46px } p { margin:5px auto }
-  a { top:auto; bottom:4px; right:4px; padding:5px 9px }
-}
+:root {color-scheme:dark; --cream:#fff4db; --rose:#ffd5b7; --night:#242740; --muted:#e6d8e9}
+* {box-sizing:border-box}
+body {margin:0;background:var(--night);color:var(--cream);font:16px/1.65 system-ui,sans-serif}
+a {color:var(--rose);text-underline-offset:.25em}
+a:focus-visible,button:focus-visible {outline:3px solid #ffd797;outline-offset:4px}
+::selection {background:#ffd2b8;color:#24243f}
+#garden {position:relative;isolation:isolate;min-height:30rem;height:100svh;background:linear-gradient(#222549,#655888 47%,#ffa888 89%);overflow:hidden}
+#garden:fullscreen {width:100%;height:100%;min-height:0}
+canvas {position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.site-nav {position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:flex-end;gap:.7rem;flex-wrap:wrap;padding:clamp(.65rem,2vw,1.4rem)}
+.site-nav a, .jump-controls button, .story-link {display:inline-flex;align-items:center;min-height:44px;padding:.45rem 1rem;border:1px solid #ffe9cb75;border-radius:99px;color:var(--cream);font:600 .9rem system-ui,sans-serif;text-decoration:none;background:#25223f;cursor:pointer}
+.site-nav a:hover,.jump-controls button:hover,.story-link:hover {background:#4a3b63}
+.jump-controls button:disabled {opacity:.72;cursor:wait}
+.hero {position:absolute;top:clamp(5.8rem,15vh,10rem);width:100%;text-align:center;pointer-events:none;padding:0 1.1rem}
+h1,h2 {font-family:Georgia,serif;font-weight:400;margin:0}
+h1 {font-size:clamp(1.25rem,3vw,2rem);font-style:italic;line-height:1.2}
+h1 span {font:normal clamp(4.5rem,11vw,7.75rem)/1 Georgia,serif;display:block;letter-spacing:-.04em;margin:.15em 0}
+.hero p {margin:.65rem auto 1rem;max-width:38rem;color:var(--cream);text-shadow:0 1px 4px #24243c}
+.jump-controls {display:flex;justify-content:center;gap:.65rem;flex-wrap:wrap}
+.jump-controls button {pointer-events:auto}
+.jump-controls button[hidden] {display:none}
+.garden-exit {position:absolute;bottom:.85rem;left:50%;transform:translateX(-50%);white-space:nowrap}
+#garden:fullscreen .garden-exit,#garden:fullscreen .site-nav {display:none}
+.story {max-width:68rem;margin:0 auto;padding:clamp(2.5rem,7vw,6rem) clamp(1.1rem,5vw,3.3rem) 3rem}
+.memory {display:grid;grid-template-columns:minmax(0,1.28fr) minmax(14rem,.85fr);align-items:center;gap:clamp(1.6rem,5vw,4.5rem)}
+h2 {font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.08;letter-spacing:-.03em}
+.memory p {max-width:56ch;color:var(--muted);margin:.9em 0}
+.memory .memory-date {font:.95rem Georgia,serif;letter-spacing:.035em;color:var(--rose);margin:.75rem 0 1.4rem}
+.memory figure {margin:0}
+.memory figure img {width:100%;max-height:30rem;object-fit:contain;display:block;background:#1d2037;border:1px solid #ffe9cb30;border-radius:.8rem}
+figcaption {font:.98rem Georgia,serif;color:var(--muted);margin-top:.6rem;text-align:center}
+.memory-links {display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:1.4rem}
+.memory-links a {min-height:44px;display:inline-flex;align-items:center;font-weight:650}
+footer {max-width:68rem;margin:0 auto;padding:1.25rem clamp(1.1rem,5vw,3.3rem) 2.5rem;color:var(--muted);font-size:.93rem}
+footer p {padding-top:1.4rem;border-top:1px solid #ffe9cb35;margin:0}
+@media(max-width:660px) {.memory {grid-template-columns:1fr} .memory figure {max-width:25rem} .site-nav {justify-content:center} .hero {top:clamp(5.5rem,17vh,9rem)}}
+@media(max-height:550px) and (min-width:661px) { .hero {top:3.35rem} h1 span {font-size:4rem} #garden {min-height:0} .hero p {margin:.3rem auto .55rem} }
 </style>
-<canvas aria-label="Dumma in a garden at twilight"></canvas>
-<header>
-<h1>In loving memory of <strong>Dumma</strong></h1>
-<p id="hint">Move to play chase &middot; Tap to pet &middot; Drag to pick up</p>
-<button disabled>Loading...</button>
-<button id="expand" hidden>Full screen</button>
-</header>
-<a href="https://github.com/anieshak/dumma-desktop-pet">GitHub &#8599;</a>
+</head>
+<body>
+<main>
+<section id="garden" aria-labelledby="tribute-title">
+  <canvas aria-label="Dumma in a garden at twilight"></canvas>
+  <nav class="site-nav" aria-label="Explore Dumma’s site">
+    <a href="#story">Story</a><a href="photos.html">Photos</a><a href="https://github.com/anieshak/dumma-desktop-pet">GitHub</a>
+  </nav>
+  <header class="hero">
+    <h1 id="tribute-title">In loving memory of <span>Dumma</span></h1>
+    <p id="hint">Move to play chase · Tap to pet · Drag to pick up</p>
+    <div class="jump-controls"><button id="jump" type="button" aria-keyshortcuts="ArrowUp" disabled>Loading...</button> <button id="expand" type="button" hidden>Full screen</button></div>
+  </header>
+  <a class="story-link garden-exit" href="#story">Meet the real Dumma</a>
+</section>
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="memory">
+    <div>
+      <h2 id="story-title">Meet the real Dumma</h2>
+      <p class="memory-date">April 2021 to March 2025</p>
+      <p>Dumma came into my life in mid-April 2021. He was one of four kittens, and somehow, out of all of them, he was the one who chose me. He was curious about everything, always up for playing, and so loving. Even now, when I look at old photos of the kittens together, I can pick him out right away.</p>
+      <p>I remember him curling up with his sister by my neighbor’s door and the two of them sunbathing on my aunt’s terrace. Those are some of my favorite pictures of him. He was with me until March 2025. I still miss him, and I wish we’d had more time together.</p>
+      <p>This little desktop pet is how I keep a spot for him. Now he gets to wander across my screen, bat at my cursor, and curl up on the taskbar for a nap. I hope that when he wanders onto your desktop, you get a little sense of why I loved him so much.</p>
+      <div class="memory-links"><a href="photos.html">See Dumma’s photos</a><a href="https://github.com/anieshak/dumma-desktop-pet#bring-dumma-to-your-desktop">Get Dumma for Windows</a></div>
+    </div>
+    <figure>
+      <a href="photos.html"><img loading="lazy" src="https://raw.githubusercontent.com/anieshak/dumma-desktop-pet/main/assets/dumma/dumma-with-company.jpg" alt="Dumma curled up with his sister, a gray tabby"></a>
+      <figcaption>Dumma curled up with his sister.</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+<footer><p>The original desktop cat app is by <a href="https://github.com/Alaa98-alaff">Alaa Alaff</a>. I adapted it as a tribute to Dumma.</p></footer>
 <script>
 const canvas = document.querySelector('canvas')
 const ctx = canvas.getContext('2d')
-const button = document.querySelector('button')
+const stage = document.querySelector('#garden')
+const button = document.querySelector('#jump')
+let ready = false, queuedJump = false
+const point = (event) => {
+  const rect = canvas.getBoundingClientRect()
+  return { x: event.clientX - rect.left, y: event.clientY - rect.top }
+}
 const garden = document.createElement('canvas')
 const bg = garden.getContext('2d')
 const frames = {}
@@ -38,11 +94,11 @@ const hearts = []
 let w, h, floor, size, x, y = 0, velocity = 0, dir = 1
 let pose = 'walk', age = 0, chase = 0, target = 0, drag = null
 const expand = document.querySelector('#expand')
-expand.hidden = !document.fullscreenEnabled
+expand.hidden = !document.fullscreenEnabled || !stage.requestFullscreen
 expand.onclick = async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen()
-    else await document.documentElement.requestFullscreen()
+    else await stage.requestFullscreen()
   } catch { expand.hidden = true }
 }
 document.onfullscreenchange = () => {
@@ -54,8 +110,9 @@ const clamp = (n, min, max) => Math.max(min, Math.min(n, max))
 const bound = n => clamp(n, size * .43, w - size * .43)
 
 function resize() {
-  w = canvas.width = garden.width = innerWidth
-  h = canvas.height = garden.height = innerHeight
+  const bounds = stage.getBoundingClientRect()
+  w = canvas.width = garden.width = Math.max(1, Math.round(bounds.width))
+  h = canvas.height = garden.height = Math.max(1, Math.round(bounds.height))
   ctx.imageSmoothingEnabled = false
   size = Math.min(286, w * .49, h * .49)
   floor = h - Math.round(h * .08)
@@ -100,6 +157,7 @@ function resize() {
 }
 resize()
 addEventListener('resize', resize)
+if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage)
 
 function act(next) {
   pose = next
@@ -115,38 +173,53 @@ function jump(height = h*.64, landing = x + dir*w*.34) {
   cooldown = 2.2
   act('jump')
 }
-button.onclick = () => jump()
+function requestJump() {
+  if (!ready) return
+  if (drag || y > 0 || pose === 'jump') { queuedJump = true; return }
+  jump()
+}
+button.addEventListener('click', requestJump)
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'ArrowUp' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+  if (event.target instanceof Element && event.target.closest('a, input, textarea, select, [contenteditable]')) return
+  const rect = stage.getBoundingClientRect()
+  if (!ready || rect.bottom < innerHeight / 2 || rect.top > innerHeight / 2) return
+  event.preventDefault()
+  if (!event.repeat) requestJump()
+})
 function love() {
   hearts.push({x:x + (Math.random()-.5)*size*.38, y:floor-y-size*.44, life:1})
 }
-function hit(e) {
-  return Math.abs(e.clientX-x) < size*.43 && Math.abs(e.clientY-floor+y+size*.26) < size*.26
+function hit(p) {
+  return Math.abs(p.x-x) < size*.43 && Math.abs(p.y-floor+y+size*.26) < size*.26
 }
 canvas.onpointerdown = e => {
+  const p = point(e)
   if (drag || e.button !== 0) return
-  if (!hit(e)) {
-    target = bound(e.clientX)
-    pointerHeight = floor - e.clientY - size*.25
+  if (!hit(p)) {
+    target = bound(p.x)
+    pointerHeight = floor - p.y - size*.25
     chase = 3
     return
   }
   canvas.setPointerCapture(e.pointerId)
-  drag = {id:e.pointerId, dx:x-e.clientX, dy:y+e.clientY}
+  drag = {id:e.pointerId, dx:x-p.x, dy:y+p.y}
   drift = chase = velocity = 0
   act('play')
   love()
 }
 canvas.onpointermove = e => {
+  const p = point(e)
   if (drag) {
     if (e.pointerId !== drag.id) return
-    x = bound(e.clientX + drag.dx)
-    y = clamp(drag.dy-e.clientY, 0, floor-size*.55)
+    x = bound(p.x + drag.dx)
+    y = clamp(drag.dy-p.y, 0, floor-size*.55)
     if (age > .15) { love(); age = 0 }
   } else {
-    canvas.style.cursor = hit(e) ? 'grab' : 'default'
-    if (!hit(e) && e.pointerType !== 'touch') {
-      target = bound(e.clientX)
-      pointerHeight = floor - e.clientY - size*.25
+    canvas.style.cursor = hit(p) ? 'grab' : 'default'
+    if (!hit(p) && e.pointerType !== 'touch') {
+      target = bound(p.x)
+      pointerHeight = floor - p.y - size*.25
       chase = 2.5
     }
   }
@@ -159,6 +232,7 @@ canvas.onlostpointercapture = e => {
 function update(dt) {
   age += dt
   if (drag) return
+  if (queuedJump && y === 0 && pose !== 'jump') { queuedJump = false; jump() }
   cooldown = Math.max(0,cooldown-dt)
   if (pose === 'jump') {
     x = bound(x + drift*dt)
@@ -239,6 +313,7 @@ async function start() {
       return image
     }))
   }))
+  ready = true
   button.disabled = false
   button.textContent = 'Jump ↑'
   requestAnimationFrame(draw)
@@ -248,4 +323,5 @@ start().catch(() => {
   button.hidden = true
 })
 </script>
+</body>
 </html>
