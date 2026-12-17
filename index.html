@@ -55,7 +55,7 @@ footer p {padding-top:1.4rem;border-top:1px solid #ffe9cb35;margin:0}
   <header class="hero">
     <h1 id="tribute-title">In loving memory of <span>Dumma</span></h1>
     <p id="hint">Move to play chase · Tap to pet · Drag to pick up</p>
-    <div class="jump-controls"><button id="jump" type="button" aria-keyshortcuts="ArrowUp" disabled>Loading...</button> <button id="expand" type="button" hidden>Full screen</button></div>
+    <div class="jump-controls"><button id="jump" type="button" aria-keyshortcuts="ArrowUp" disabled>Loading...</button> <button id="sleep" type="button" aria-pressed="false" disabled>Sleep</button> <button id="stretch" type="button" disabled>Stretch</button> <button id="expand" type="button" hidden>Full screen</button></div>
   </header>
   <a class="story-link garden-exit" href="story.html">Meet the real Dumma</a>
 </section>
@@ -65,7 +65,9 @@ const canvas = document.querySelector('canvas')
 const ctx = canvas.getContext('2d')
 const stage = document.querySelector('#garden')
 const button = document.querySelector('#jump')
-let ready = false, queuedJump = false
+let ready = false, queuedJump = false, queuedPose = null, manualPose = null
+const sleepButton = document.querySelector('#sleep')
+const stretchButton = document.querySelector('#stretch')
 const point = (event) => {
   const rect = canvas.getBoundingClientRect()
   return { x: event.clientX - rect.left, y: event.clientY - rect.top }
@@ -146,6 +148,32 @@ function act(next) {
   pose = next
   age = 0
 }
+function setManualPose(next) {
+  manualPose = next
+  sleepButton.setAttribute('aria-pressed', String(next === 'sleep'))
+}
+function settleInto(next) {
+  chase = drift = velocity = 0
+  setManualPose(next)
+  act(next)
+}
+function requestPose(next) {
+  if (!ready) return
+  if (next === 'sleep' && manualPose === 'sleep') {
+    setManualPose(null)
+    act('idle')
+    return
+  }
+  queuedJump = false
+  if (drag || y > 0 || pose === 'jump') {
+    queuedPose = next
+    return
+  }
+  queuedPose = null
+  settleInto(next)
+}
+sleepButton.addEventListener('click', () => requestPose('sleep'))
+stretchButton.addEventListener('click', () => requestPose('stretch'))
 function jump(height = h*.64, landing = x + dir*w*.34) {
   if (drag || y > 0) return
   chase = 0
@@ -158,6 +186,8 @@ function jump(height = h*.64, landing = x + dir*w*.34) {
 }
 function requestJump() {
   if (!ready) return
+  queuedPose = null
+  setManualPose(null)
   if (drag || y > 0 || pose === 'jump') { queuedJump = true; return }
   jump()
 }
@@ -179,6 +209,11 @@ function hit(p) {
 canvas.onpointerdown = e => {
   const p = point(e)
   if (drag || e.button !== 0) return
+  if (manualPose) {
+    setManualPose(null)
+    act('idle')
+  }
+  queuedPose = null
   if (!hit(p)) {
     target = bound(p.x)
     pointerHeight = floor - p.y - size*.25
@@ -200,7 +235,7 @@ canvas.onpointermove = e => {
     if (age > .15) { love(); age = 0 }
   } else {
     canvas.style.cursor = hit(p) ? 'grab' : 'default'
-    if (!hit(p) && e.pointerType !== 'touch') {
+    if (!manualPose && !hit(p) && e.pointerType !== 'touch') {
       target = bound(p.x)
       pointerHeight = floor - p.y - size*.25
       chase = 2.5
@@ -216,6 +251,17 @@ function update(dt) {
   age += dt
   if (drag) return
   if (queuedJump && y === 0 && pose !== 'jump') { queuedJump = false; jump() }
+  if (queuedPose && y === 0 && pose !== 'jump') {
+    const next = queuedPose
+    queuedPose = null
+    settleInto(next)
+  }
+  if (manualPose === 'sleep') return
+  if (manualPose === 'stretch') {
+    if (age <= 2) return
+    setManualPose(null)
+    act('idle')
+  }
   cooldown = Math.max(0,cooldown-dt)
   if (pose === 'jump') {
     x = bound(x + drift*dt)
@@ -298,12 +344,16 @@ async function start() {
   }))
   ready = true
   button.disabled = false
+  sleepButton.disabled = !frames.sleep?.length
+  stretchButton.disabled = !frames.stretch?.length
   button.textContent = 'Jump ↑'
   requestAnimationFrame(draw)
 }
 start().catch(() => {
   document.querySelector('#hint').textContent = 'Could not load Dumma. Please refresh the page.'
   button.hidden = true
+  sleepButton.hidden = true
+  stretchButton.hidden = true
 })
 </script>
 </body>
