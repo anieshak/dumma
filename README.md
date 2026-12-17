@@ -17,6 +17,13 @@ I remember him curling up with his sister by my neighbor’s door and the two of
 
 This little desktop pet is how I keep a spot for him. Now he gets to wander across my screen, bat at my cursor, and curl up on the taskbar for a nap. I hope that when he wanders onto your desktop, you get a little sense of why I loved him so much.
 
+### Dumma in photos
+
+<p>
+  <img src="assets/dumma/dumma-with-company.jpg" width="280" alt="Dumma curled up with a gray tabby" />
+  <img src="assets/dumma/dumma-peeking.jpg" width="280" alt="Dumma peeking up from the steps" />
+</p>
+
 ## Bring Dumma to your desktop
 
 1. Install [Python for Windows](https://www.python.org/downloads/windows/) with pip. Make sure the `python` and `pip` commands are on your PATH.
