@@ -1,4 +1,4 @@
-# Dumma 🐾
+# Dumma🐾
 
 <p align="center">
   <img src="assets/dumma-walk.svg" alt="Dumma walks across the screen, plays, stretches and curls up for a nap" width="100%" /><br>
