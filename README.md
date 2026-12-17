@@ -26,6 +26,10 @@ This little desktop pet is how I keep a spot for him. Now he gets to wander acro
 
 **[See the full Dumma photo gallery](https://anieshak.github.io/dumma-desktop-pet/photos.html)**
 
+## Credits
+
+The original desktop cat app and its source code are by [Alaa Alaff](https://github.com/Alaa98-alaff). I came across his project on [Instagram](https://www.instagram.com/alaa.alaff/) and adapted it to bring Dumma to my desktop. Thank you, Alaa, for sharing the project that made this tribute possible.
+
 ## Bring Dumma to your desktop
 
 1. Install [Python for Windows](https://www.python.org/downloads/windows/) with pip. Make sure the `python` and `pip` commands are on your PATH.
