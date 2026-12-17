@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The story of Dumma, the much-loved cat behind the twilight garden.">
+<title>Meet the real Dumma</title>
+<style>
+:root {color-scheme:dark; --cream:#fff4db; --rose:#ffd5b7; --night:#242740; --muted:#e6d8e9}
+* {box-sizing:border-box}
+body {margin:0;background:var(--night);color:var(--cream);font:16px/1.65 system-ui,sans-serif}
+a {color:var(--rose);text-underline-offset:.25em}
+a:focus-visible,button:focus-visible {outline:3px solid #ffd797;outline-offset:4px}
+::selection {background:#ffd2b8;color:#24243f}
+#garden {position:relative;isolation:isolate;min-height:30rem;height:100svh;background:linear-gradient(#222549,#655888 47%,#ffa888 89%);overflow:hidden}
+#garden:fullscreen {width:100%;height:100%;min-height:0}
+canvas {position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.site-nav {position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:flex-end;gap:.7rem;flex-wrap:wrap;padding:clamp(.65rem,2vw,1.4rem)}
+.site-nav a, .jump-controls button, .story-link {display:inline-flex;align-items:center;min-height:44px;padding:.45rem 1rem;border:1px solid #ffe9cb75;border-radius:99px;color:var(--cream);font:600 .9rem system-ui,sans-serif;text-decoration:none;background:#25223f;cursor:pointer}
+.site-nav a:hover,.jump-controls button:hover,.story-link:hover {background:#4a3b63}
+.jump-controls button:disabled {opacity:.72;cursor:wait}
+.hero {position:absolute;top:clamp(5.8rem,15vh,10rem);width:100%;text-align:center;pointer-events:none;padding:0 1.1rem}
+h1,h2 {font-family:Georgia,serif;font-weight:400;margin:0}
+h1 {font-size:clamp(1.25rem,3vw,2rem);font-style:italic;line-height:1.2}
+h1 span {font:normal clamp(4.5rem,11vw,7.75rem)/1 Georgia,serif;display:block;letter-spacing:-.04em;margin:.15em 0}
+.hero p {margin:.65rem auto 1rem;max-width:38rem;color:var(--cream);text-shadow:0 1px 4px #24243c}
+.jump-controls {display:flex;justify-content:center;gap:.65rem;flex-wrap:wrap}
+.jump-controls button {pointer-events:auto}
+.jump-controls button[hidden] {display:none}
+.garden-exit {position:absolute;bottom:.85rem;left:50%;transform:translateX(-50%);white-space:nowrap}
+#garden:fullscreen .garden-exit,#garden:fullscreen .site-nav {display:none}
+.story {max-width:68rem;margin:0 auto;padding:clamp(2.5rem,7vw,6rem) clamp(1.1rem,5vw,3.3rem) 3rem}
+.memory {display:grid;grid-template-columns:minmax(0,1.28fr) minmax(14rem,.85fr);align-items:center;gap:clamp(1.6rem,5vw,4.5rem)}
+h2 {font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.08;letter-spacing:-.03em}
+.memory p {max-width:56ch;color:var(--muted);margin:.9em 0}
+.memory .memory-date {font:.95rem Georgia,serif;letter-spacing:.035em;color:var(--rose);margin:.75rem 0 1.4rem}
+.memory figure {margin:0}
+.memory figure img {width:100%;max-height:30rem;object-fit:contain;display:block;background:#1d2037;border:1px solid #ffe9cb30;border-radius:.8rem}
+figcaption {font:.98rem Georgia,serif;color:var(--muted);margin-top:.6rem;text-align:center}
+.memory-links {display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:1.4rem}
+.memory-links a {min-height:44px;display:inline-flex;align-items:center;font-weight:650}
+footer {max-width:68rem;margin:0 auto;padding:1.25rem clamp(1.1rem,5vw,3.3rem) 2.5rem;color:var(--muted);font-size:.93rem}
+footer p {padding-top:1.4rem;border-top:1px solid #ffe9cb35;margin:0}
+@media(max-width:660px) {.memory {grid-template-columns:1fr} .memory figure {max-width:25rem} .site-nav {justify-content:center} .hero {top:clamp(5.5rem,17vh,9rem)}}
+@media(max-height:550px) and (min-width:661px) { .hero {top:3.35rem} h1 span {font-size:4rem} #garden {min-height:0} .hero p {margin:.3rem auto .55rem} }
+
+.story-nav {position:static;max-width:68rem;margin:auto;padding:1.3rem clamp(1.1rem,5vw,3.3rem) 0;justify-content:flex-start}
+.story-page {background:radial-gradient(ellipse at 90% 0%,#44365b,transparent 62%),var(--night)}
+.story-page h1 {font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.08;letter-spacing:-.03em;font-style:normal}
+@media(max-width:420px){.story-nav{gap:.45rem}.story-nav a{padding:.45rem .75rem}}
+</style>
+</head>
+<body class="story-page">
+<nav class="site-nav story-nav" aria-label="Explore Dumma’s site"><a href="./">← Back to play</a><a href="photos.html">Photos</a><a href="https://github.com/anieshak/dumma-desktop-pet">GitHub</a></nav>
+<main>
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="memory">
+    <div>
+      <h1 id="story-title">Meet the real Dumma</h1>
+      <p class="memory-date">April 2021 to March 2025</p>
+      <p>Dumma came into my life in mid-April 2021. He was one of four kittens, and somehow, out of all of them, he was the one who chose me. He was curious about everything, always up for playing, and so loving. Even now, when I look at old photos of the kittens together, I can pick him out right away.</p>
+      <p>I remember him curling up with his sister by my neighbor’s door and the two of them sunbathing on my aunt’s terrace. Those are some of my favorite pictures of him. He was with me until March 2025. I still miss him, and I wish we’d had more time together.</p>
+      <p>This little desktop pet is how I keep a spot for him. Now he gets to wander across my screen, bat at my cursor, and curl up on the taskbar for a nap. I hope that when he wanders onto your desktop, you get a little sense of why I loved him so much.</p>
+      <div class="memory-links"><a href="photos.html">See Dumma’s photos</a><a href="https://github.com/anieshak/dumma-desktop-pet#bring-dumma-to-your-desktop">Get Dumma for Windows</a></div>
+    </div>
+    <figure>
+      <a href="photos.html"><img src="https://raw.githubusercontent.com/anieshak/dumma-desktop-pet/main/assets/dumma/dumma-with-company.jpg" alt="Dumma curled up with his sister, a gray tabby"></a>
+      <figcaption>Dumma curled up with his sister.</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+<footer><p>The original desktop cat app is by <a href="https://github.com/Alaa98-alaff">Alaa Alaff</a>. I adapted it as a tribute to Dumma.</p></footer>
+</body></html>
