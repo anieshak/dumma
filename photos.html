@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dumma in photos</title>
+<style>
+:root{color-scheme:dark;background:#171521;color:#f9eedf;font:16px system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#31294a,#171521 65%);}
+main{max-width:68rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
+a{color:#ffceab;text-underline-offset:.2em}
+h1{margin:.35rem 0 .5rem;font:normal clamp(2.3rem,7vw,4rem)/1.1 Georgia,serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+figure{margin:1.25rem 0 0}
+.stage{display:grid;place-items:center;min-height:14rem;border:1px solid #594d67;border-radius:1.1rem;background:#100f18;overflow:hidden;touch-action:pan-y}
+.stage img{display:block;max-width:100%;width:auto;height:min(62vh,650px);object-fit:contain}
+figcaption{padding:.65rem 0;color:#eaded6;text-align:center;min-height:3rem}
+.controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem}
+button{font:inherit;color:inherit;background:#342940;border:1px solid #756278;border-radius:.7rem;padding:.55rem .7rem;cursor:pointer;min-height:44px}
+button:hover{background:#55435c}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd1ab;outline-offset:3px}
+#previous{justify-self:start}#next{justify-self:end}#counter{font-variant-numeric:tabular-nums;color:#eaded6}
+.thumbs{display:flex;overflow:auto;gap:.45rem;padding:.75rem .25rem;scrollbar-color:#907791 transparent}
+.thumbs button{flex:0 0 3.3rem;height:3.3rem;padding:0;overflow:hidden;border:2px solid transparent}
+.thumbs button[aria-current="true"]{border-color:#ffd1ab}
+.thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.hint{margin:.25rem 0;color:#cdbed3;font-size:.85rem}
+@media (max-width:540px){.stage img{height:min(58vh,520px)}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./">Back to Play with Dumma</a><a href="https://github.com/anieshak/dumma-desktop-pet#meet-the-real-dumma">Dumma’s story</a></div>
+<h1>Dumma in photos</h1>
+<figure>
+<div class="stage" id="stage"><img id="photo" src="https://raw.githubusercontent.com/anieshak/dumma-desktop-pet/main/assets/dumma/dumma-with-company.jpg" alt="Dumma curled up with his sister, a gray tabby"></div>
+<figcaption id="caption" aria-live="polite">Dumma curled up with his sister, a gray tabby</figcaption>
+</figure>
+<nav class="controls" aria-label="Photo navigation">
+<button type="button" id="previous" aria-label="Previous photo">← Previous</button>
+<span id="counter" aria-live="polite">1 / 10</span>
+<button type="button" id="next" aria-label="Next photo">Next →</button>
+</nav>
+<div id="thumbs" class="thumbs" aria-label="Choose a photo"></div>
+<p class="hint">Use the arrow keys or swipe across a photo.</p>
+<noscript><p><a href="https://github.com/anieshak/dumma-desktop-pet/blob/main/DUMMA-PHOTOS.md">See all photos in the GitHub gallery</a>.</p></noscript>
+</main>
+<script>
+const photos = [["dumma-with-company.jpg","Dumma curled up with his sister, a gray tabby"],["hello.jpg","Dumma looking directly at the camera"],["sunny-nap.jpg","Dumma resting against a wall"],["curious.jpg","Dumma looking up with his mouth slightly open"],["stairs.jpg","Dumma sitting on a step and looking up"],["at-the-door.jpg","Dumma sitting just outside the doorway"],["looking-up.jpg","Dumma standing and looking toward the camera"],["dumma-peeking.jpg","Dumma peeking up from the steps"],["around-the-corner.jpg","Dumma looking to the side from the steps"],["on-a-walk.jpg","Dumma walking with his tail up"]];
+const base = "https://raw.githubusercontent.com/anieshak/dumma-desktop-pet/main/assets/dumma/";
+const photo = document.getElementById("photo");
+const stage = document.getElementById("stage");
+const caption = document.getElementById("caption");
+const thumbs = document.getElementById("thumbs");
+const counter = document.getElementById("counter");
+let active = 0;
+const buttons = photos.map(([file, alt], i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Photo " + (i + 1) + ": " + alt);
+  const image = document.createElement("img");
+  image.alt = "";
+  image.loading = "lazy";
+  image.src = base + file;
+  b.append(image);
+  b.addEventListener("click", () => show(i));
+  thumbs.append(b);
+  return b;
+});
+function show(index) {
+  active = (index + photos.length) % photos.length;
+  const [file, alt] = photos[active];
+  photo.src = base + file;
+  photo.alt = alt;
+  caption.textContent = alt;
+  counter.textContent = (active + 1) + " / " + photos.length;
+  buttons.forEach((b, i) => b.setAttribute("aria-current", i === active ? "true" : "false"));
+  const b = buttons[active];
+  if (b.offsetLeft < thumbs.scrollLeft || b.offsetLeft + b.offsetWidth > thumbs.scrollLeft + thumbs.clientWidth) {
+    thumbs.scrollLeft = b.offsetLeft - thumbs.offsetLeft - (thumbs.clientWidth - b.offsetWidth) / 2;
+  }
+}
+document.getElementById("previous").addEventListener("click", () => show(active - 1));
+document.getElementById("next").addEventListener("click", () => show(active + 1));
+document.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    show(active + (event.key === "ArrowRight" ? 1 : -1));
+  }
+});
+let touchStart;
+stage.addEventListener("touchstart", event => {
+  if (event.touches.length === 1) touchStart = [event.touches[0].clientX, event.touches[0].clientY];
+}, {passive:true});
+stage.addEventListener("touchend", event => {
+  if (!touchStart || !event.changedTouches.length) return;
+  const deltaX = event.changedTouches[0].clientX - touchStart[0];
+  const deltaY = event.changedTouches[0].clientY - touchStart[1];
+  touchStart = null;
+  if (Math.abs(deltaX) >= 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) show(active + (deltaX < 0 ? 1 : -1));
+}, {passive:true});
+stage.addEventListener("touchcancel", () => {touchStart = null}, {passive:true});
+show(0);
+</script>
+</body>
+</html>
