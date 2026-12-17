@@ -5,7 +5,7 @@
   <em>In loving♥️ memory of my Dumma</em>
 </p>
 
-Dumma was my cat. I adapted this little pixel companion so he’d still have a spot beside me. He wanders across the screen, bats at the cursor, and curls up on the taskbar when it’s time for a nap.
+Dumma was my little boy, my companion, and a precious part of my life. I wish we’d had more time together. I adapted this little pixel companion so he could still be by my side. Now, he wanders across my screen, playfully chases my cursor, and curls up on the taskbar for a nap, just like the little Dumma I remember and miss so dearly. ❤️
 
 **[Play in browser](https://anieshak.github.io/dumma/)** · **[Get it for Windows](#bring-dumma-to-your-desktop)** · **[Read Dumma’s story](https://anieshak.github.io/dumma/story.html)** · **[See Dumma’s photos](https://anieshak.github.io/dumma/photos.html)**
 
