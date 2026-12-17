@@ -13,7 +13,7 @@ Dumma was my cat. This little Windows companion keeps a spot for him on my deskt
 
 Dumma came into my life in mid-April 2021. He was one of four kittens, and somehow, out of all of them, he was the one who chose me. He was curious about everything, always up for playing, and so loving. Even now, when I look at old photos of the kittens together, I can pick him out right away.
 
-I remember him curling up with his sister by my neighbor’s door and the two of them sunbathing on my aunt’s terrace. Those are some of my favorite pictures of him. He was with me until March 13, 2025. I still miss him, and I wish we’d had more time together.
+I remember him curling up with his sister by my neighbor’s door and the two of them sunbathing on my aunt’s terrace. Those are some of my favorite pictures of him. He was with me until March 2025. I still miss him, and I wish we’d had more time together.
 
 This little desktop pet is how I keep a spot for him. Now he gets to wander across my screen, bat at my cursor, and curl up on the taskbar for a nap. I hope that when he wanders onto your desktop, you get a little sense of why I loved him so much.
 
