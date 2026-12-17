@@ -1,13 +1,14 @@
-# Dumma the desktop cat
+# Dumma 🐾
+
+*A little companion. A forever memory.*
 
 <p align="center">
-  <img src="assets/dumma-walk.svg" alt="Dumma walks across the screen, plays, stretches and curls up for a nap" width="100%" /><br>
-  <em>In loving♥️ memory of my Dumma 😻</em>
+  <img src="assets/dumma-walk.svg" alt="Dumma walks across the screen, plays, stretches and curls up for a nap" width="100%" />
 </p>
 
-Dumma was my cat. This little Windows companion keeps a spot for him on my desktop. He wanders across the screen, bats at the cursor, and curls up on the taskbar when it’s time for a nap.
+Dumma was my cat. I adapted this little pixel companion so he’d still have a spot beside me. He wanders across the screen, bats at the cursor, and curls up on the taskbar when it’s time for a nap.
 
-**[Play with Dumma in your browser](https://anieshak.github.io/dumma-desktop-pet/)** · **[Download Dumma for Windows](https://github.com/anieshak/dumma-desktop-pet/raw/main/Windows_Desktop_Cat_Pet.zip)** · **[Meet the real Dumma](#meet-the-real-dumma)**
+**[Play in browser](https://anieshak.github.io/dumma-desktop-pet/)** · **[Get it for Windows](#bring-dumma-to-your-desktop)** · **[Read Dumma’s story](https://anieshak.github.io/dumma-desktop-pet/story.html)** · **[See Dumma’s photos](https://anieshak.github.io/dumma-desktop-pet/photos.html)**
 
 ## Meet the real Dumma
 
