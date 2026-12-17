@@ -20,9 +20,11 @@ This little desktop pet is how I keep a spot for him. Now he gets to wander acro
 ### Dumma in photos
 
 <p>
-  <img src="assets/dumma/dumma-with-company.jpg" width="280" alt="Dumma curled up with a gray tabby" />
+  <img src="assets/dumma/dumma-with-company.jpg" width="280" alt="Dumma curled up with his sister, a gray tabby" />
   <img src="assets/dumma/dumma-peeking.jpg" width="280" alt="Dumma peeking up from the steps" />
 </p>
+
+**[See the full Dumma photo gallery](DUMMA-PHOTOS.md)**
 
 ## Bring Dumma to your desktop
 
