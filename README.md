@@ -7,7 +7,7 @@
 
 Dumma was my cat. I adapted this little pixel companion so he’d still have a spot beside me. He wanders across the screen, bats at the cursor, and curls up on the taskbar when it’s time for a nap.
 
-**[Play in browser](https://anieshak.github.io/dumma-desktop-pet/)** · **[Get it for Windows](#bring-dumma-to-your-desktop)** · **[Read Dumma’s story](https://anieshak.github.io/dumma-desktop-pet/story.html)** · **[See Dumma’s photos](https://anieshak.github.io/dumma-desktop-pet/photos.html)**
+**[Play in browser](https://anieshak.github.io/dumma/)** · **[Get it for Windows](#bring-dumma-to-your-desktop)** · **[Read Dumma’s story](https://anieshak.github.io/dumma/story.html)** · **[See Dumma’s photos](https://anieshak.github.io/dumma/photos.html)**
 
 ## Meet the real Dumma
 
@@ -24,7 +24,7 @@ This little desktop pet is how I keep a spot for him. Now he gets to wander acro
   <img src="assets/dumma/dumma-peeking.jpg" width="280" alt="Dumma peeking up from the steps" />
 </p>
 
-**[See the full Dumma photo gallery](https://anieshak.github.io/dumma-desktop-pet/photos.html)**
+**[See the full Dumma photo gallery](https://anieshak.github.io/dumma/photos.html)**
 
 ## Credits
 
