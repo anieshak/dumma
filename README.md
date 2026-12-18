@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="assets/dumma-walk.svg" alt="Dumma walks across the screen, plays, stretches and curls up for a nap" width="100%" /><br>
-  <em>In loving♥️ memory of my Dumma</em>
+  <em>In loving memory of my Dumma</em>❤️
 </p>
 
 Dumma was my little boy, my companion, and a precious part of my life. I wish we’d had more time together. I adapted this little pixel companion so he could still be by my side. Now, he wanders across my screen, playfully chases my cursor, and curls up on the taskbar for a nap, just like the little Dumma I remember and miss so dearly. ❤️
